@@ -3,9 +3,12 @@
 import { useState } from "react";
 
 import type { TrackKey } from "@/content-data/pelbrix";
-import { Hero } from "./HeroSection";
+import { Hero } from "../sections/HeroSection";
 import { Navbar } from "./Navbar";
-import { ServicesGrid } from "./ServiceGrid";
+import { Footer } from "./Footer";
+import { ServicesGrid } from "../ui/ServiceGrid";
+import { DeliveryTimeline } from "../sections/DeliveryTimeLine";
+import { AuditIntakeForm } from "../sections/AuditInTakeForm";
 
 export function PelbrixLanding() {
   const [activeTrack, setActiveTrack] = useState<TrackKey>("core");
@@ -19,7 +22,10 @@ export function PelbrixLanding() {
       <main>
         <Hero activeTrack={activeTrack} />
         <ServicesGrid />
+        <DeliveryTimeline />
+        <AuditIntakeForm />
       </main>
+      <Footer />
     </div>
   );
 }

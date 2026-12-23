@@ -1,9 +1,13 @@
 import Link from "next/link";
 
-import { pelbrixContent } from "@/content-data/pelbrix";
+import { pelbrixContent , TrackKey } from "@/content-data/pelbrix";
 import { Button } from "@/components/ui/button";
 
-export function Hero() {
+interface HeroProps {
+  activeTrack?: TrackKey;
+}
+
+export function Hero({ activeTrack = "core" }: HeroProps) {
   const { hero } = pelbrixContent;
 
   return (

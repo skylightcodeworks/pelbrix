@@ -1,6 +1,12 @@
 import { pelbrixBrand, pelbrixMegaMenus, pelbrixNavLinks } from "./navigation";
 import { pelbrixHeroMeta, pelbrixServices } from "./services";
 import { pelbrixTracks } from "./tracks";
+export { pelbrixFooterContent } from "./footer";
+export type {
+  FooterColumnData,
+  FooterLinkItem,
+  PelbrixFooterContent,
+} from "./footer";
 
 export * from "./navigation";
 export * from "./tracks";

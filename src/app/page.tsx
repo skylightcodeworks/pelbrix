@@ -3,11 +3,17 @@
 import { useState } from "react";
 
 import type { TrackKey } from "@/content-data/pelbrix";
-import { Hero } from "@/components/ui/website/HeroSection";
-import { Navbar } from "@/components/ui/website/Navbar";
-import { ServicesGrid } from "@/components/ui/website/ServiceGrid";
-import { DeliveryTimeline } from "@/components/ui/website/DeliveryTimeLine";
-import { AuditIntakeForm } from "@/components/ui/website/AuditInTakeForm";
+import { Hero } from "@/components/sections/HeroSection";
+import { Navbar } from "@/components/layout/Navbar";
+// import { ServicesGrid } from "@/components/ui/website/ServiceGrid";
+import { DeliveryTimeline } from "@/components/sections/DeliveryTimeLine";
+import { AuditIntakeForm } from "@/components/sections/AuditInTakeForm";
+import { Footer } from "@/components/layout/Footer";
+
+
+
+
+
 
 export default function HomePage() {
   const [activeTrack, setActiveTrack] = useState<TrackKey>("core");
@@ -20,10 +26,12 @@ export default function HomePage() {
       />
       <main>
         <Hero activeTrack={activeTrack} />
-        <ServicesGrid />
+        {/* <ServicesGrid /> */}
         <DeliveryTimeline />
         <AuditIntakeForm />
       </main>
+      <Footer/>
+      
     </div>
   );
 }
