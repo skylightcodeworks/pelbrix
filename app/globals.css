@@ -1,26 +1,110 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "../styles/design-system.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body, var(--font-sans));
+  --font-mono: var(--font-mono, var(--font-geist-mono));
+  --font-heading: var(--font-heading, var(--font-sans));
+
+  --color-midnight: var(--pb-midnight);
+  --color-indigo: var(--pb-indigo);
+  --color-lavender: var(--pb-lavender);
+  --color-cloud: var(--pb-cloud);
+
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root,
+.dark {
+  --background: #101828;               /* Midnight */
+  --foreground: #F5F7FA;               /* Cloud */
+  --card: #161F33;                     /* Pelbrix dark card */
+  --card-foreground: #F5F7FA;
+  --popover: #1D2939;                  /* Pelbrix elevated surface */
+  --popover-foreground: #F5F7FA;
+
+  --primary: #635BFF;                  /* Electric Indigo */
+  --primary-foreground: #F5F7FA;
+  --secondary: #1D2939;
+  --secondary-foreground: #A5B4FC;     /* Lavender */
+  --muted: #161F33;
+  --muted-foreground: #A5B4FC;
+  --accent: #635BFF;
+  --accent-foreground: #F5F7FA;
+  --destructive: #EF4444;
+
+  --border: rgba(165, 180, 252, 0.22);
+  --input: rgba(165, 180, 252, 0.25);
+  --ring: #635BFF;
+
+  --chart-1: #635BFF;
+  --chart-2: #A5B4FC;
+  --chart-3: #3B82F6;
+  --chart-4: #10B981;
+  --chart-5: #F59E0B;
+
+  --radius: 0.75rem;
+
+  --sidebar: #161F33;
+  --sidebar-foreground: #F5F7FA;
+  --sidebar-primary: #635BFF;
+  --sidebar-primary-foreground: #F5F7FA;
+  --sidebar-accent: #1D2939;
+  --sidebar-accent-foreground: #A5B4FC;
+  --sidebar-border: rgba(165, 180, 252, 0.2);
+  --sidebar-ring: #635BFF;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  html {
+    @apply font-sans;
+  }
 }
