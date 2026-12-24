@@ -108,3 +108,8 @@
     @apply font-sans;
   }
 }
+@media (prefers-reduced-motion: reduce) {
+  canvas[aria-hidden="true"] {
+    opacity: 0.55;
+  }
+}

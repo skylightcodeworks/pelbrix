@@ -1,6 +1,8 @@
-import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { pelbrixMegaMenus, toSlug } from "@/content-data/pelbrix";
+import { getServiceDetailSpec } from "@/content-data/services-details";
+import { ServiceDetailView } from "@/components/sections/ServicesDetailsView";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -12,7 +14,7 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function IndustryDetailPage({ params }: Props) {
+async function IndustryDetailContent({ params }: Props) {
   const { slug } = await params;
 
   const industry = pelbrixMegaMenus.industries.items.find(
@@ -23,31 +25,31 @@ export default async function IndustryDetailPage({ params }: Props) {
     notFound();
   }
 
+  const spec = getServiceDetailSpec(industry.title);
+  const related = pelbrixMegaMenus.industries.items
+    .filter((item) => toSlug(item.title) !== slug)
+    .slice(0, 3);
+
   return (
-    <section className="mx-auto max-w-4xl px-6 py-20">
-      <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-        {industry.code} · {industry.badge}
-      </p>
-      <h1 className="mt-3 text-4xl font-bold tracking-tight">
-        {industry.title}
-      </h1>
-      <p className="mt-4 text-lg text-muted-foreground">
-        {industry.description}
-      </p>
-      <div className="mt-8 flex gap-4">
-        <Link
-          href="/#audit"
-          className="rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
-        >
-          Book a consult
-        </Link>
-        <Link
-          href="/"
-          className="rounded-md border px-5 py-3 text-sm font-medium"
-        >
-          Back to home
-        </Link>
-      </div>
-    </section>
+    <ServiceDetailView
+      service={industry}
+      spec={spec}
+      related={related}
+      backLabel="Other industries"
+    />
+  );
+}
+
+export default function IndustryDetailPage({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <section className="mx-auto max-w-6xl px-6 py-20 font-mono text-sm text-slate-400">
+          Loading industry brief...
+        </section>
+      }
+    >
+      <IndustryDetailContent params={params} />
+    </Suspense>
   );
 }

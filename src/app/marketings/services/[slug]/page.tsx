@@ -1,7 +1,11 @@
 import { Suspense } from "react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pelbrixMegaMenus, toSlug } from "@/content-data/pelbrix";
+import {
+  getRelatedServices,
+  getServiceDetailSpec,
+} from "@/content-data/services-details";
+import { ServiceDetailView } from "@/components/sections/ServicesDetailsView";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -24,39 +28,18 @@ async function ServiceDetailContent({ params }: Props) {
     notFound();
   }
 
-  return (
-    <section className="mx-auto max-w-4xl px-6 py-20">
-      <p className="text-xs font-mono uppercase tracking-widest text-muted-foreground">
-        {service.code} · {service.badge}
-      </p>
-      <h1 className="mt-3 text-4xl font-bold tracking-tight">{service.title}</h1>
-      <p className="mt-4 text-lg text-muted-foreground">
-        {service.description}
-      </p>
-      <div className="mt-8 flex gap-4">
-        <Link
-          href="/#audit"
-          className="rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground"
-        >
-          Book a consult
-        </Link>
-        <Link
-          href="/"
-          className="rounded-md border px-5 py-3 text-sm font-medium"
-        >
-          Back to home
-        </Link>
-      </div>
-    </section>
-  );
+  const spec = getServiceDetailSpec(service.title);
+  const related = getRelatedServices(slug);
+
+  return <ServiceDetailView service={service} spec={spec} related={related} />;
 }
 
 export default function ServiceDetailPage({ params }: Props) {
   return (
     <Suspense
       fallback={
-        <section className="mx-auto max-w-4xl px-6 py-20 text-sm text-muted-foreground">
-          Loading service...
+        <section className="mx-auto max-w-6xl px-6 py-20 font-mono text-sm text-slate-400">
+          Loading capability brief...
         </section>
       }
     >
