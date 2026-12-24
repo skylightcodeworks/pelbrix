@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown, Menu } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 
 import {
   pelbrixContent,
@@ -152,37 +153,46 @@ export function Navbar({ activeTrack, onSelectTrack }: NavbarProps) {
                   onMouseEnter={() => setOpenMenu(null)}
                   className="flex items-center rounded-full border border-border-strong bg-card/40 px-3 py-1 transition-colors duration-200 hover:border-primary/50"
                 >
-                  {(["ai-transformation", "agentic-flow"] as const).map(
-                    (trackKey, idx) => {
-                      const track = pelbrixTracks[trackKey];
-                      const isActive = activeTrack === trackKey;
+                  {(
+                    [
+                      {
+                        key: "ai-transformation" as const,
+                        href: "/marketings/ai-transformations",
+                      },
+                      {
+                        key: "agentic-flow" as const,
+                        href: "/marketings/agentic-flow",
+                      },
+                    ] as const
+                  ).map(({ key: trackKey, href }, idx) => {
+                    const track = pelbrixTracks[trackKey];
+                    const isActive = activeTrack === trackKey;
 
-                      return (
-                        <button
-                          key={trackKey}
-                          type="button"
-                          onClick={() => {
-                            setOpenMenu(null);
-                            onSelectTrack(trackKey);
-                          }}
-                          className={`relative font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-200 ease-out ${
-                            idx === 1 ? "ml-5" : ""
-                          } ${
-                            isActive
-                              ? "text-foreground"
-                              : "text-muted-foreground hover:-translate-y-[0.5px] hover:text-foreground"
+                    return (
+                      <Link
+                        key={trackKey}
+                        href={href}
+                        onClick={() => {
+                          setOpenMenu(null);
+                          onSelectTrack(trackKey);
+                        }}
+                        className={`relative font-mono text-[11px] uppercase tracking-[0.14em] transition-all duration-200 ease-out ${
+                          idx === 1 ? "ml-5" : ""
+                        } ${
+                          isActive
+                            ? "text-foreground"
+                            : "text-muted-foreground hover:-translate-y-[0.5px] hover:text-foreground"
+                        }`}
+                      >
+                        {track.navLabel}
+                        <span
+                          className={`absolute inset-x-0 -bottom-1 h-[2px] origin-left bg-primary transition-transform duration-200 ease-out ${
+                            isActive ? "scale-x-100" : "scale-x-0"
                           }`}
-                        >
-                          {track.navLabel}
-                          <span
-                            className={`absolute inset-x-0 -bottom-1 h-[2px] origin-left bg-primary transition-transform duration-200 ease-out ${
-                              isActive ? "scale-x-100" : "scale-x-0"
-                            }`}
-                          />
-                        </button>
-                      );
-                    }
-                  )}
+                        />
+                      </Link>
+                    );
+                  })}
                 </div>
               );
             }
@@ -298,10 +308,15 @@ export function Navbar({ activeTrack, onSelectTrack }: NavbarProps) {
                       ? "ai-transformation"
                       : "agentic-flow";
 
+                  const href =
+                    trackKey === "ai-transformation"
+                      ? "/marketings/ai-transformations"
+                      : "/marketings/agentic-flow";
+
                   return (
-                    <button
+                    <Link
                       key={item.label}
-                      type="button"
+                      href={href}
                       onClick={() => {
                         onSelectTrack(trackKey);
                         setMobileOpen(false);
@@ -309,7 +324,7 @@ export function Navbar({ activeTrack, onSelectTrack }: NavbarProps) {
                       className="rounded-md border border-border bg-background/60 px-3 py-2.5 text-left font-mono text-xs uppercase tracking-[0.14em] text-foreground transition-all duration-200 ease-out hover:translate-x-1 hover:border-primary/60"
                     >
                       {item.label}
-                    </button>
+                    </Link>
                   );
                 }
 
@@ -339,174 +354,214 @@ export function Navbar({ activeTrack, onSelectTrack }: NavbarProps) {
           </SheetContent>
         </Sheet>
 
-        {activeConfig && (
-          <div
-            style={
-              activeConfig.layout === "compact"
-                ? {
-                    left: `${popoverLeft}px`,
-                    width: `${openMenu === "company" ? 360 : 384}px`,
-                  }
-                : undefined
-            }
-            className={
-              activeConfig.layout === "compact"
-                ? "absolute top-full z-50 mt-2 rounded-xl border border-border-strong bg-card/98 p-6 shadow-2xl backdrop-blur-md transition-all duration-200 ease-out"
-                : "fixed inset-x-0 top-16 z-50 border-t border-border bg-background/98 shadow-2xl backdrop-blur-md transition-all duration-200 ease-out"
-            }
-          >
-            {activeConfig.layout === "compact" ? (
-              <div>
-                <div className="divide-y divide-border/70">
-                  {activeConfig.items.map((entry, index) => (
-                    <Link
-                      key={entry.code}
-                      href={entry.href}
-                      onClick={() => setOpenMenu(null)}
-                      className={`group flex items-start gap-5 transition-all duration-200 ease-out hover:translate-x-1 ${
-                        index === 0
-                          ? "pb-4"
-                          : index === activeConfig.items.length - 1
-                            ? "pt-4"
-                            : "py-4"
-                      }`}
-                    >
-                      <span className="w-5 shrink-0 pt-0.5 font-mono text-[11px] text-muted-foreground tabular-nums transition-colors duration-200 group-hover:text-primary">
-                        {entry.code}
-                      </span>
-                      <div className="space-y-1">
-                        <div className="font-heading text-sm font-semibold text-foreground transition-colors duration-200 group-hover:text-secondary-foreground">
-                          {entry.title}
-                        </div>
-                        <p className="text-[11px] leading-relaxed text-muted-foreground transition-colors duration-200 group-hover:text-foreground/80">
-                          {entry.description}
-                        </p>
-                      </div>
-                    </Link>
-                  ))}
-                </div>
-
-                <div className="mt-5 border-t border-border pt-4">
-                  <Link
-                    href={activeConfig.footerHref}
-                    onClick={() => setOpenMenu(null)}
-                    className="inline-flex font-mono text-[11px] uppercase tracking-[0.18em] text-secondary-foreground transition-all duration-200 ease-out hover:translate-x-1 hover:text-foreground"
-                  >
-                    {activeConfig.footerLabel}
-                  </Link>
-                </div>
-              </div>
-            ) : (
-              <div className="mx-auto grid max-w-6xl gap-8 px-6 py-7 lg:grid-cols-12">
-                <div className="lg:col-span-8">
-                  <div className="grid gap-x-8 gap-y-4 md:grid-cols-2">
-                    {activeConfig.items.map((entry) => {
-                      const isSelected = previewItem?.code === entry.code;
-
-                      return (
-                        <Link
-                          key={entry.code}
-                          href={entry.href}
-                          onMouseEnter={() => setHoveredItem(entry)}
-                          onFocus={() => setHoveredItem(entry)}
-                          onClick={() => setOpenMenu(null)}
-                          className={`group flex items-start gap-4 rounded-md border p-3 transition-all duration-200 ease-out ${
-                            isSelected
-                              ? "border-primary/60 bg-card/90"
-                              : "border-transparent hover:translate-x-1 hover:bg-card/70"
-                          }`}
-                        >
-                          <span className="w-6 shrink-0 pt-0.5 font-mono text-xs text-muted-foreground tabular-nums transition-colors duration-200 group-hover:text-primary">
-                            {entry.code}
-                          </span>
-                          <div className="space-y-1">
-                            <div
-                              className={`font-heading text-sm font-semibold transition-colors duration-200 ${
-                                isSelected
-                                  ? "text-secondary-foreground"
-                                  : "text-foreground group-hover:text-secondary-foreground"
-                              }`}
-                            >
-                              {entry.title}
-                            </div>
-                            <p className="text-xs leading-relaxed text-muted-foreground transition-colors duration-200 group-hover:text-foreground/80">
-                              {entry.description}
-                            </p>
+        {/* Smooth animated mega-menu dropdown */}
+        <AnimatePresence mode="wait">
+          {activeConfig && (
+            <motion.div
+              key={activeConfig.id}
+              initial={{ opacity: 0, y: -8, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -6, scale: 0.985 }}
+              transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+              style={
+                activeConfig.layout === "compact"
+                  ? {
+                      left: `${popoverLeft}px`,
+                      width: `${openMenu === "company" ? 360 : 384}px`,
+                    }
+                  : undefined
+              }
+              className={
+                activeConfig.layout === "compact"
+                  ? "absolute top-full z-50 mt-2 origin-top rounded-xl border border-border-strong bg-card/98 p-6 shadow-2xl backdrop-blur-md"
+                  : "fixed inset-x-0 top-16 z-50 origin-top border-t border-border bg-background/98 shadow-2xl backdrop-blur-md"
+              }
+            >
+              {activeConfig.layout === "compact" ? (
+                <div>
+                  <div className="divide-y divide-border/70">
+                    {activeConfig.items.map((entry, index) => (
+                      <Link
+                        key={entry.code}
+                        href={entry.href}
+                        onClick={() => setOpenMenu(null)}
+                        className={`group flex items-start gap-5 transition-all duration-200 ease-out hover:translate-x-1 ${
+                          index === 0
+                            ? "pb-4"
+                            : index === activeConfig.items.length - 1
+                              ? "pt-4"
+                              : "py-4"
+                        }`}
+                      >
+                        <span className="w-5 shrink-0 pt-0.5 font-mono text-[11px] text-muted-foreground tabular-nums transition-colors duration-200 group-hover:text-primary">
+                          {entry.code}
+                        </span>
+                        <div className="space-y-1">
+                          <div className="font-heading text-sm font-semibold text-foreground transition-colors duration-200 group-hover:text-secondary-foreground">
+                            {entry.title}
                           </div>
-                        </Link>
-                      );
-                    })}
+                          <p className="text-[11px] leading-relaxed text-muted-foreground transition-colors duration-200 group-hover:text-foreground/80">
+                            {entry.description}
+                          </p>
+                        </div>
+                      </Link>
+                    ))}
                   </div>
 
-                  <div className="mt-6 border-t border-border pt-4">
+                  <div className="mt-5 border-t border-border pt-4">
                     <Link
                       href={activeConfig.footerHref}
                       onClick={() => setOpenMenu(null)}
-                      className="inline-flex font-mono text-[11px] uppercase tracking-[0.16em] text-secondary-foreground transition-all duration-200 ease-out hover:translate-x-1 hover:text-foreground"
+                      className="inline-flex font-mono text-[11px] uppercase tracking-[0.18em] text-secondary-foreground transition-all duration-200 ease-out hover:translate-x-1 hover:text-foreground"
                     >
                       {activeConfig.footerLabel}
                     </Link>
                   </div>
                 </div>
+              ) : (
+                <div className="mx-auto grid max-w-6xl gap-8 px-6 py-7 lg:grid-cols-12">
+                  <div className="lg:col-span-8">
+                    <div className="grid gap-x-8 gap-y-4 md:grid-cols-2">
+                      {activeConfig.items.map((entry) => {
+                        const isSelected = previewItem?.code === entry.code;
 
-                {previewItem && (
-                  <aside className="flex flex-col justify-between overflow-hidden rounded-lg border border-border-strong bg-card/95 lg:col-span-4">
-                    <div>
-                      <div className="relative h-44 w-full overflow-hidden border-b border-border bg-background">
-                        {previewItem.svgDataUri ? (
-                          <img
-                            src={previewItem.svgDataUri}
-                            alt={previewItem.title}
-                            className="h-full w-full object-cover transition-transform duration-300 ease-out"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full items-center justify-center font-mono text-xs uppercase tracking-[0.2em] text-muted-foreground">
-                            {previewItem.code} // PREVIEW
-                          </div>
-                        )}
-
-                        <span className="absolute left-3 top-3 rounded-sm border border-border-strong bg-background/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-foreground backdrop-blur-sm">
-                          {previewItem.badge ?? activeConfig.label}
-                        </span>
-                      </div>
-
-                      <div className="p-5">
-                        <h3 className="font-heading text-base font-semibold text-foreground">
-                          {previewItem.title}
-                        </h3>
-                        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
-                          {previewItem.description}
-                        </p>
-                      </div>
+                        return (
+                          <Link
+                            key={entry.code}
+                            href={entry.href}
+                            onMouseEnter={() => setHoveredItem(entry)}
+                            onFocus={() => setHoveredItem(entry)}
+                            onClick={() => setOpenMenu(null)}
+                            className={`group flex items-start gap-4 rounded-md border p-3 transition-all duration-200 ease-out ${
+                              isSelected
+                                ? "border-primary/60 bg-card/90"
+                                : "border-transparent hover:translate-x-1 hover:bg-card/70"
+                            }`}
+                          >
+                            <span className="w-6 shrink-0 pt-0.5 font-mono text-xs text-muted-foreground tabular-nums transition-colors duration-200 group-hover:text-primary">
+                              {entry.code}
+                            </span>
+                            <div className="space-y-1">
+                              <div
+                                className={`font-heading text-sm font-semibold transition-colors duration-200 ${
+                                  isSelected
+                                    ? "text-secondary-foreground"
+                                    : "text-foreground group-hover:text-secondary-foreground"
+                                }`}
+                              >
+                                {entry.title}
+                              </div>
+                              <p className="text-xs leading-relaxed text-muted-foreground transition-colors duration-200 group-hover:text-foreground/80">
+                                {entry.description}
+                              </p>
+                            </div>
+                          </Link>
+                        );
+                      })}
                     </div>
 
-                    <div className="flex flex-col gap-2.5 border-t border-border p-5 pt-4">
-                      <Button
-                        asChild
-                        size="sm"
-                        className="w-full rounded-sm bg-primary font-mono text-[11px] uppercase tracking-[0.14em] text-primary-foreground hover:opacity-90"
-                      >
-                        <Link
-                          href={brand.ctaHref}
-                          onClick={() => setOpenMenu(null)}
-                        >
-                          {brand.ctaLabel}
-                        </Link>
-                      </Button>
+                    <div className="mt-6 border-t border-border pt-4">
                       <Link
-                        href={previewItem.href}
+                        href={activeConfig.footerHref}
                         onClick={() => setOpenMenu(null)}
-                        className="text-center font-mono text-[10px] uppercase tracking-[0.16em] text-secondary-foreground transition hover:text-foreground"
+                        className="inline-flex font-mono text-[11px] uppercase tracking-[0.16em] text-secondary-foreground transition-all duration-200 ease-out hover:translate-x-1 hover:text-foreground"
                       >
-                        View module →
+                        {activeConfig.footerLabel}
                       </Link>
                     </div>
-                  </aside>
-                )}
-              </div>
-            )}
-          </div>
-        )}
+                  </div>
+
+                  {/* Smoothly crossfading preview card */}
+                  {previewItem && (
+                    <aside className="flex flex-col justify-between overflow-hidden rounded-lg border border-border-strong bg-card/95 lg:col-span-4">
+                      <div>
+                        <div className="relative h-44 w-full overflow-hidden border-b border-border bg-[#080B12]">
+                          <AnimatePresence mode="wait">
+                            <motion.div
+                              key={previewItem.code}
+                              initial={{ opacity: 0, scale: 1.04 }}
+                              animate={{ opacity: 1, scale: 1 }}
+                              exit={{ opacity: 0, scale: 0.98 }}
+                              transition={{
+                                duration: 0.25,
+                                ease: [0.16, 1, 0.3, 1],
+                              }}
+                              className="h-full w-full"
+                            >
+                              {previewItem.imageSrc ? (
+                                <img
+                                  src={previewItem.imageSrc}
+                                  alt={previewItem.imageAlt ?? previewItem.title}
+                                  onError={(e) => {
+                                    e.currentTarget.style.display = "none";
+                                  }}
+                                  className="h-full w-full object-cover"
+                                />
+                              ) : (
+                                <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 px-4 text-center">
+                                  <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#60A5FA]">
+                                    {previewItem.code} // {activeConfig.label}
+                                  </span>
+                                  <span className="font-heading text-sm font-semibold text-[#DCE6F2]">
+                                    {previewItem.title}
+                                  </span>
+                                </div>
+                              )}
+                            </motion.div>
+                          </AnimatePresence>
+
+                          <span className="absolute left-3 top-3 z-10 rounded-sm border border-border-strong bg-[#080B12]/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.14em] text-[#DCE6F2] backdrop-blur-sm">
+                            {previewItem.badge ?? activeConfig.label}
+                          </span>
+                        </div>
+
+                        <AnimatePresence mode="wait">
+                          <motion.div
+                            key={`meta-${previewItem.code}`}
+                            initial={{ opacity: 0, y: 6 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -4 }}
+                            transition={{ duration: 0.18, ease: "easeOut" }}
+                            className="p-5"
+                          >
+                            <h3 className="font-heading text-base font-semibold text-foreground">
+                              {previewItem.title}
+                            </h3>
+                            <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">
+                              {previewItem.description}
+                            </p>
+                          </motion.div>
+                        </AnimatePresence>
+                      </div>
+
+                      <div className="flex flex-col gap-2.5 border-t border-border p-5 pt-4">
+                        <Button
+                          asChild
+                          size="sm"
+                          className="w-full rounded-sm bg-primary font-mono text-[11px] uppercase tracking-[0.14em] text-primary-foreground hover:opacity-90"
+                        >
+                          <Link
+                            href={brand.ctaHref}
+                            onClick={() => setOpenMenu(null)}
+                          >
+                            {brand.ctaLabel}
+                          </Link>
+                        </Button>
+                        <Link
+                          href={previewItem.href}
+                          onClick={() => setOpenMenu(null)}
+                          className="text-center font-mono text-[10px] uppercase tracking-[0.16em] text-secondary-foreground transition hover:text-foreground"
+                        >
+                          View module →
+                        </Link>
+                      </div>
+                    </aside>
+                  )}
+                </div>
+              )}
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </header>
   );

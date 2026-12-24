@@ -51,7 +51,7 @@ export const pelbrixFooterContent: PelbrixFooterContent = {
     description:
       "We scope, build and run software and AI products end to end, or put engineers inside the team you already have.",
     ctaLabel: "BOOK A CONSULT",
-    ctaHref: "/audit",
+    ctaHref: "/marketings/audits",
   },
   columns: [
     {
@@ -82,7 +82,7 @@ export const pelbrixFooterContent: PelbrixFooterContent = {
       key: "start",
       title: "START",
       items: [
-        { label: "Book a consult", href: "/audit" },
+        { label: "Book a consult", href: "/marketings/audits" },
         { label: "Send a brief", href: "/#audit" },
         { label: "Why not just hire?", href: "/#faq" },
         { label: "Privacy", href: "/privacy" },

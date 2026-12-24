@@ -1,7 +1,10 @@
+"use client";
+
 import Link from "next/link";
 
-import { pelbrixContent , TrackKey } from "@/content-data/pelbrix";
+import { pelbrixContent, TrackKey } from "@/content-data/pelbrix";
 import { Button } from "@/components/ui/button";
+import { HeroDotField } from "@/components/animation/HeroInDots";
 
 interface HeroProps {
   activeTrack?: TrackKey;
@@ -12,14 +15,24 @@ export function Hero({ activeTrack = "core" }: HeroProps) {
 
   return (
     <section
-      className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-between border-b border-border px-6 py-14 md:py-20"
-      style={{
-        backgroundImage:
-          "radial-gradient(rgba(165, 180, 252, 0.14) 1px, transparent 1px)",
-        backgroundSize: "20px 20px",
-      }}
+      data-track={activeTrack}
+      className="relative flex min-h-[calc(100vh-4rem)] flex-col justify-between overflow-hidden border-b border-border bg-[#080B12] px-6 py-14 md:py-20"
     >
-      <div className="mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center text-center">
+      {/* Interactive pointer-reactive dot matrix */}
+      <HeroDotField
+        spacing={22}
+        radius={1.35}
+        influenceRadius={165}
+        pushStrength={18}
+      />
+
+      {/* Soft radial vignette so text remains sharp and high-contrast */}
+      <div
+  aria-hidden="true"
+  className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(8,11,18,0.08)_0%,rgba(8,11,18,0.78)_88%)]"
+/>
+
+      <div className="relative z-10 mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center text-center">
         <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-secondary-foreground">
           {hero.kicker}
         </p>
@@ -68,7 +81,7 @@ export function Hero({ activeTrack = "core" }: HeroProps) {
         </p>
       </div>
 
-      <div className="mx-auto mt-10 text-center">
+      <div className="relative z-10 mx-auto mt-10 text-center">
         <Link
           href={hero.scrollTarget}
           className="font-mono text-[10px] uppercase tracking-[0.22em] text-muted-foreground transition hover:text-secondary-foreground"

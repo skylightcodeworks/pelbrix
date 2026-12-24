@@ -34,7 +34,7 @@ export function ServiceDetailView({
 }: Props) {
   return (
     <div className="min-h-screen overflow-hidden bg-[#070B14] text-slate-100">
-        <CursorAmbientField />
+        {/* <CursorAmbientField /> */}
       {/* Hero + Animated telemetry card */}
       <section className="relative border-b border-white/10">
         <div className="pointer-events-none absolute -top-32 left-1/4 h-72 w-72 rounded-full bg-indigo-500/15 blur-3xl" />

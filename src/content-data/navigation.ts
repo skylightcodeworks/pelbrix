@@ -36,7 +36,8 @@ export interface MegaMenuEntry {
   href: string;
   badge: string;
   svgKey: MegaMenuSvgKey;
-  svgDataUri: string;
+  imageSrc: string;
+  imageAlt: string;
 }
 
 export interface MegaMenuConfig {
@@ -49,31 +50,6 @@ export interface MegaMenuConfig {
   footerHref: string;
 }
 
-const makePreviewSvg = (label: string, accent: string, code: string) => {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320">
-    <defs>
-      <pattern id="g" width="24" height="24" patternUnits="userSpaceOnUse">
-        <circle cx="2" cy="2" r="1" fill="#DCE6F2" fill-opacity="0.2"/>
-      </pattern>
-      <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${accent}" stop-opacity="0.32"/>
-        <stop offset="100%" stop-color="#080B12" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <rect width="640" height="320" fill="#080B12"/>
-    <rect width="640" height="320" fill="url(#g)"/>
-    <rect width="640" height="320" fill="url(#glow)"/>
-    <rect x="36" y="36" width="568" height="248" rx="12" fill="#0D121E" fill-opacity="0.86" stroke="${accent}" stroke-opacity="0.55"/>
-    <text x="64" y="92" fill="#DCE6F2" font-family="monospace" font-size="18" letter-spacing="4">${code} // PELBRIX</text>
-    <text x="64" y="166" fill="#F8FAFC" font-family="system-ui, sans-serif" font-size="34" font-weight="700">${label}</text>
-    <line x1="64" y1="208" x2="360" y2="208" stroke="${accent}" stroke-width="3" stroke-linecap="round"/>
-    <circle cx="520" cy="160" r="54" fill="none" stroke="${accent}" stroke-opacity="0.45" stroke-dasharray="6 6"/>
-    <circle cx="520" cy="160" r="22" fill="${accent}" fill-opacity="0.32"/>
-  </svg>`;
-
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
-};
-
 export const pelbrixBrand = {
   name: "Pelbrix",
   suffix: "TECHNOLOGIES",
@@ -85,8 +61,16 @@ export const pelbrixBrand = {
 export const pelbrixNavLinks = [
   { label: "SERVICES", href: "/#services", hasDropdown: true },
   { label: "INDUSTRIES", href: "/#industries", hasDropdown: true },
-  { label: "AI TRANSFORMATION", href: "/marketings/ai-transformations", hasDropdown: false },
-  { label: "AGENTIC FLOW", href: "/marketings/agentic-flow", hasDropdown: false },
+  {
+    label: "AI TRANSFORMATION",
+    href: "/marketings/ai-transformations",
+    hasDropdown: false,
+  },
+  {
+    label: "AGENTIC FLOW",
+    href: "/marketings/agentic-flow",
+    hasDropdown: false,
+  },
   { label: "COMPANY", href: "/marketings/company", hasDropdown: true },
 ] as const;
 
@@ -109,7 +93,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/services/${toSlug("Custom software")}`,
         badge: "Engineering",
         svgKey: "custom-software",
-        svgDataUri: makePreviewSvg("Custom software", "#60A5FA", "01"),
+        imageSrc: "/images/mega-menu/services/custom.jpg",
+        imageAlt: "Custom software architecture preview",
       },
       {
         code: "02",
@@ -118,7 +103,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/services/${toSlug("Team augmentation")}`,
         badge: "Embedded",
         svgKey: "team-augmentation",
-        svgDataUri: makePreviewSvg("Team augmentation", "#A78BFA", "02"),
+        imageSrc: "/images/mega-menu/services/team-augmentation.jpg",
+        imageAlt: "Embedded engineering team preview",
       },
       {
         code: "03",
@@ -127,7 +113,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/services/${toSlug("Data engineering & analytics")}`,
         badge: "Data",
         svgKey: "data-engineering",
-        svgDataUri: makePreviewSvg("Data & analytics", "#22D3EE", "03"),
+        imageSrc: "/images/mega-menu/services/data-engineering.jpg",
+        imageAlt: "Data engineering pipelines preview",
       },
       {
         code: "04",
@@ -136,7 +123,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/services/${toSlug("AI & machine learning")}`,
         badge: "AI Systems",
         svgKey: "ai-ml",
-        svgDataUri: makePreviewSvg("AI & ML", "#60A5FA", "04"),
+        imageSrc: "/images/mega-menu/services/ai-ml.jpg",
+        imageAlt: "AI and machine learning systems preview",
       },
       {
         code: "05",
@@ -145,7 +133,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/services/${toSlug("Cloud & DevOps")}`,
         badge: "Infra",
         svgKey: "cloud-devops",
-        svgDataUri: makePreviewSvg("Cloud & DevOps", "#A78BFA", "05"),
+        imageSrc: "/images/mega-menu/services/cloud-devops.jpg",
+        imageAlt: "Cloud and DevOps infrastructure preview",
       },
       {
         code: "06",
@@ -154,7 +143,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/services/${toSlug("Legacy modernisation")}`,
         badge: "Migration",
         svgKey: "legacy-modernisation",
-        svgDataUri: makePreviewSvg("Modernisation", "#22D3EE", "06"),
+        imageSrc: "/images/mega-menu/services/legacy-modin.jpg",
+        imageAlt: "Legacy system modernisation preview",
       },
       {
         code: "07",
@@ -163,7 +153,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/services/${toSlug("Mobile")}`,
         badge: "Apps",
         svgKey: "mobile",
-        svgDataUri: makePreviewSvg("Mobile", "#60A5FA", "07"),
+        imageSrc: "/images/mega-menu/services/mobile.jpg",
+        imageAlt: "Mobile app engineering preview",
       },
       {
         code: "08",
@@ -172,7 +163,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/services/${toSlug("QA & test automation")}`,
         badge: "Quality",
         svgKey: "qa-automation",
-        svgDataUri: makePreviewSvg("QA & automation", "#A78BFA", "08"),
+        imageSrc: "/images/mega-menu/services/qa-automation.jpg",
+        imageAlt: "QA and test automation preview",
       },
     ],
   },
@@ -191,7 +183,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/industries/${toSlug("Fintech & payments")}`,
         badge: "Fintech",
         svgKey: "fintech",
-        svgDataUri: makePreviewSvg("Fintech", "#60A5FA", "01"),
+        imageSrc: "/images/mega-menu/industries/fintech.jpg",
+        imageAlt: "Fintech and payments preview",
       },
       {
         code: "02",
@@ -200,7 +193,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/industries/${toSlug("Retail & e-commerce")}`,
         badge: "Commerce",
         svgKey: "retail",
-        svgDataUri: makePreviewSvg("Retail", "#A78BFA", "02"),
+        imageSrc: "/images/mega-menu/industries/retail.jpg",
+        imageAlt: "Retail and e-commerce preview",
       },
       {
         code: "03",
@@ -209,7 +203,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/industries/${toSlug("Healthcare & life sciences")}`,
         badge: "Life Sciences",
         svgKey: "healthcare",
-        svgDataUri: makePreviewSvg("Healthcare", "#22D3EE", "03"),
+        imageSrc: "/images/mega-menu/industries/healthcare.jpg",
+        imageAlt: "Healthcare and life sciences preview",
       },
       {
         code: "04",
@@ -218,7 +213,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/industries/${toSlug("Logistics, travel & marketplaces")}`,
         badge: "Realtime",
         svgKey: "logistics",
-        svgDataUri: makePreviewSvg("Logistics", "#60A5FA", "04"),
+        imageSrc: "/images/mega-menu/industries/logistics.jpg",
+        imageAlt: "Logistics and marketplaces preview",
       },
       {
         code: "05",
@@ -227,7 +223,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/industries/${toSlug("IoT, signage & the built environment")}`,
         badge: "Telemetry",
         svgKey: "iot",
-        svgDataUri: makePreviewSvg("IoT & Spaces", "#A78BFA", "05"),
+        imageSrc: "/images/mega-menu/industries/iot.jpg",
+        imageAlt: "IoT and built environment preview",
       },
       {
         code: "06",
@@ -236,7 +233,8 @@ export const pelbrixMegaMenus: Record<
         href: `/marketings/industries/${toSlug("SaaS, platforms & AI products")}`,
         badge: "Agentic",
         svgKey: "saas",
-        svgDataUri: makePreviewSvg("SaaS & AI", "#22D3EE", "06"),
+        imageSrc: "/images/mega-menu/industries/saas.jpg",
+        imageAlt: "SaaS and AI platforms preview",
       },
     ],
   },
@@ -255,7 +253,8 @@ export const pelbrixMegaMenus: Record<
         href: "/marketings/works",
         badge: "Case Notes",
         svgKey: "work",
-        svgDataUri: makePreviewSvg("Work", "#60A5FA", "01"),
+        imageSrc: "/images/mega-menu/company/work.jpg",
+        imageAlt: "Case notes preview",
       },
       {
         code: "02",
@@ -264,7 +263,8 @@ export const pelbrixMegaMenus: Record<
         href: "/marketings/company#approach",
         badge: "Cadence",
         svgKey: "approach",
-        svgDataUri: makePreviewSvg("Approach", "#A78BFA", "02"),
+        imageSrc: "/images/mega-menu/company/approach.jpg",
+        imageAlt: "Delivery approach preview",
       },
       {
         code: "03",
@@ -273,7 +273,8 @@ export const pelbrixMegaMenus: Record<
         href: "/marketings/company#notes",
         badge: "Field Notes",
         svgKey: "notes",
-        svgDataUri: makePreviewSvg("Notes", "#22D3EE", "03"),
+        imageSrc: "/images/mega-menu/company/notes.jpg",
+        imageAlt: "Engineering notes preview",
       },
       {
         code: "04",
@@ -282,7 +283,8 @@ export const pelbrixMegaMenus: Record<
         href: "/marketings/company#working-with-us",
         badge: "Governance",
         svgKey: "working-with-us",
-        svgDataUri: makePreviewSvg("Governance", "#60A5FA", "04"),
+        imageSrc: "/images/mega-menu/company/working-with-us.jpg",
+        imageAlt: "Governance and contracts preview",
       },
       {
         code: "05",
@@ -291,7 +293,8 @@ export const pelbrixMegaMenus: Record<
         href: "/marketings/company#for-agencies",
         badge: "Partners",
         svgKey: "for-agencies",
-        svgDataUri: makePreviewSvg("Agencies", "#A78BFA", "05"),
+        imageSrc: "/images/mega-menu/company/for-agencies.jpg",
+        imageAlt: "Agency partner delivery preview",
       },
       {
         code: "06",
@@ -300,7 +303,8 @@ export const pelbrixMegaMenus: Record<
         href: "/marketings/company#join",
         badge: "Careers",
         svgKey: "join",
-        svgDataUri: makePreviewSvg("Join", "#22D3EE", "06"),
+        imageSrc: "/images/mega-menu/company/join.jpg",
+        imageAlt: "Careers at Pelbrix preview",
       },
       {
         code: "07",
@@ -309,7 +313,8 @@ export const pelbrixMegaMenus: Record<
         href: "/marketings/company#why-not-hire",
         badge: "Comparison",
         svgKey: "why-not-hire",
-        svgDataUri: makePreviewSvg("Comparison", "#60A5FA", "07"),
+        imageSrc: "/images/mega-menu/company/why-not-hire.jpg",
+        imageAlt: "Hiring comparison preview",
       },
     ],
   },

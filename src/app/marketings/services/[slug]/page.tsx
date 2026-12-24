@@ -7,6 +7,7 @@ import {
 } from "@/content-data/services-details";
 import { ServiceDetailView } from "@/components/sections/ServicesDetailsView";
 
+
 type Props = {
   params: Promise<{ slug: string }>;
 };
@@ -44,6 +45,7 @@ export default function ServiceDetailPage({ params }: Props) {
       }
     >
       <ServiceDetailContent params={params} />
+
     </Suspense>
   );
 }
