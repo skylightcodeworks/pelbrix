@@ -8,6 +8,14 @@ export type {
   PelbrixFooterContent,
 } from "./footer";
 
+export function toSlug(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export * from "./navigation";
 export * from "./tracks";
 export * from "./services";

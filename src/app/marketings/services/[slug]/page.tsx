@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pelbrixMegaMenus, toSlug } from "@/content-data/pelbrix";
@@ -12,7 +13,7 @@ export function generateStaticParams() {
   }));
 }
 
-export default async function ServiceDetailPage({ params }: Props) {
+async function ServiceDetailContent({ params }: Props) {
   const { slug } = await params;
 
   const service = pelbrixMegaMenus.services.items.find(
@@ -47,5 +48,19 @@ export default async function ServiceDetailPage({ params }: Props) {
         </Link>
       </div>
     </section>
+  );
+}
+
+export default function ServiceDetailPage({ params }: Props) {
+  return (
+    <Suspense
+      fallback={
+        <section className="mx-auto max-w-4xl px-6 py-20 text-sm text-muted-foreground">
+          Loading service...
+        </section>
+      }
+    >
+      <ServiceDetailContent params={params} />
+    </Suspense>
   );
 }
