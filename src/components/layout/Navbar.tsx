@@ -139,7 +139,7 @@ export function Navbar({ activeTrack, onSelectTrack }: NavbarProps) {
 
   const groupedServices = useMemo(() => {
     const items = pelbrixMegaMenus.services.items;
-    const perColumn = Math.ceil(items.length / 3); // 15 items => 5, 5, 5
+    const perColumn = Math.ceil(items.length / 3);
 
     return SERVICE_COLUMN_HEADINGS.map((heading, idx) => ({
       heading,
@@ -151,6 +151,11 @@ export function Navbar({ activeTrack, onSelectTrack }: NavbarProps) {
     if (menuKey === "services") {
       setOpenMenu(null);
       router.push("/marketings/services");
+      return;
+    }
+    if (menuKey === "industries") {
+      setOpenMenu(null);
+      router.push("/marketings/industries");
       return;
     }
     setOpenMenu((prev) => (prev === menuKey ? null : menuKey));
@@ -464,7 +469,11 @@ export function Navbar({ activeTrack, onSelectTrack }: NavbarProps) {
 
                   <div className="mt-4 border-t border-white/10 pt-3.5">
                     <Link
-                      href={activeConfig.footerHref}
+                      href={
+                        openMenu === "industries"
+                          ? "/marketings/industries"
+                          : activeConfig.footerHref
+                      }
                       onClick={() => setOpenMenu(null)}
                       className="inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-[#22D3EE] transition-colors hover:text-white"
                     >

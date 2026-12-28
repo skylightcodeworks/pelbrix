@@ -615,6 +615,132 @@ export const pelbrixServicePages: ServicePageData[] = [
       "cloud-devops",
     ],
   },
+  {
+    slug: "wordpress-development",
+    category: "Growth & Partnerships",
+    seoTitle: "WordPress Development Services | Pelbrix",
+    metaDescription:
+      "Fast, secure, and maintainable WordPress websites, custom block themes, and CMS integrations engineered for business goals.",
+    h1: "WordPress websites that teams can actually manage",
+    intro:
+      "A business site should support campaigns, landing pages, and content updates without breaking layouts or slowing down loads. We build custom WordPress architectures with clean editing workflows and predictable maintenance.",
+    offeringsTitle: "What we build",
+    offerings: [
+      "Custom block themes and reusable component libraries",
+      "Marketing sites, editorial hubs, and resource portals",
+      "Performance tuning, caching, and Core Web Vitals cleanup",
+      "CRM, form, analytics, and webhook integrations",
+      "Safe migrations, security hardening, and staging workflows",
+    ],
+    approachTitle: "Structure before plugins",
+    approachBody: [
+      "We map content types, permissions, and component boundaries before touching templates so editors do not rely on fragile page-builder workarounds.",
+      "Every release includes backup verification, redirect parity checks, and clear handover notes for your team.",
+    ],
+    faqs: [
+      {
+        question: "Can you migrate our current site without losing search rankings?",
+        answer:
+          "Yes, subject to URL mapping, metadata and canonical parity, redirect rules, and post-cutover indexing checks.",
+      },
+      {
+        question: "Do you build custom themes instead of heavy page builders?",
+        answer:
+          "Where long-term speed and maintainability matter, we recommend custom theme or block architecture over bloated builders.",
+      },
+    ],
+    ctaLabel: "Discuss Your WordPress Build",
+    ctaHref: "/marketings/audits",
+    relatedSlugs: [
+      "web-development",
+      "seo-digital-marketing",
+      "ui-ux-design",
+    ],
+  },
+  {
+    slug: "seo-digital-marketing",
+    category: "Growth & Partnerships",
+    seoTitle: "SEO & Digital Marketing Services | Pelbrix",
+    metaDescription:
+      "Technical SEO, search architecture, conversion improvements, and measurable digital marketing workflows that turn traffic into enquiries.",
+    h1: "Turn search visibility into qualified enquiries",
+    intro:
+      "Traffic only matters when the right buyers find the right pages and can act on them. We pair technical SEO and site structure with conversion and tracking discipline.",
+    offeringsTitle: "Where we focus",
+    offerings: [
+      "Technical SEO audits, crawlability, indexation, and structured data",
+      "Service, industry, and comparison page architecture",
+      "Internal linking, canonical hygiene, and Core Web Vitals fixes",
+      "Landing-page conversion improvements and form friction reviews",
+      "Event tracking, attribution setup, and reporting cadences",
+    ],
+    approachTitle: "Engineering-led search improvements",
+    approachBody: [
+      "We start with templates, rendering, internal links, and search intent gaps rather than generic checklists.",
+      "Changes are prioritised by effort, risk, and commercial relevance so teams can verify impact over time.",
+    ],
+    faqs: [
+      {
+        question: "How quickly do SEO changes show results?",
+        answer:
+          "Technical fixes and indexing improvements can appear in weeks; rankings and pipeline typically compound over months.",
+      },
+      {
+        question: "Can you work directly with our Next.js or CMS codebase?",
+        answer:
+          "Yes. We can ship pull requests and content updates alongside your team or provide scoped implementation specs.",
+      },
+    ],
+    ctaLabel: "Review Your Growth Setup",
+    ctaHref: "/marketings/audits",
+    relatedSlugs: [
+      "wordpress-development",
+      "web-development",
+      "data-analytics",
+    ],
+  },
+  {
+    slug: "blockchain-development",
+    category: "Growth & Partnerships",
+    seoTitle: "Blockchain Development Services | Pelbrix",
+    metaDescription:
+      "Smart contracts, verifiable integrations, wallet flows, and backend indexing engineered with clear security and operational boundaries.",
+    h1: "Verifiable systems where trust needs proof",
+    intro:
+      "On-chain components should solve a concrete settlement, provenance, or custody problem—not add complexity to standard CRUD workflows. We build practical integrations around clear risk boundaries.",
+    offeringsTitle: "What we deliver",
+    offerings: [
+      "Smart contracts, access controls, and protocol integrations",
+      "Event indexers, RPC fallbacks, and reconciliation services",
+      "Wallet connection flows, signing UX, and web app integration",
+      "Multi-sig operational tooling, alerts, and runbooks",
+      "Testnet simulation suites and audit-readiness preparation",
+    ],
+    approachTitle: "Scope the trust boundary first",
+    approachBody: [
+      "Before writing contracts, we separate what belongs on-chain from off-chain databases, APIs, and human approval gates.",
+      "We plan for failure modes, reorgs, gas constraints, and independent security reviews prior to mainnet rollout.",
+    ],
+    faqs: [
+      {
+        question: "Do you handle external smart contract audits?",
+        answer:
+          "We prepare documented codebases, test suites, and threat models, and coordinate with specialist auditors before launch.",
+      },
+      {
+        question: "Which chains do you typically support?",
+        answer:
+          "EVM-compatible networks and L2s are most common, chosen based on finality, tooling, and user requirements.",
+      },
+    ],
+    ctaLabel: "Discuss Blockchain Scope",
+    ctaHref: "/marketings/audits",
+    relatedSlugs: [
+      "custom-software-development",
+      "cloud-devops",
+      "quality-assurance-testing",
+    ],
+  },
 ];
 
 export function getServiceBySlug(slug: string) {
