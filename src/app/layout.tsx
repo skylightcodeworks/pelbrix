@@ -1,5 +1,7 @@
+import { CursorAmbientField } from "@/components/sections/CursorAnimated";
 import "./globals.css";
 import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { AppShell } from "@/components/layout/Appshell";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -17,13 +19,19 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-mono",
 });
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
       className={`dark ${plusJakarta.variable} ${inter.variable} ${jetbrainsMono.variable}`}
     >
-      <body>{children}</body>
+      <body className="min-h-screen bg-[#080B12] text-[#DCE6F2] antialiased">
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }

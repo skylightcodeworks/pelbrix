@@ -30,19 +30,21 @@ export interface PelbrixFooterContent {
   };
 }
 
-const serviceItems: FooterLinkItem[] = pelbrixMegaMenus.services.items.map(
-  (item) => ({
+const serviceItems: FooterLinkItem[] = [
+  { label: "Services Overview", href: "/marketings/services" },
+  ...pelbrixMegaMenus.services.items.map((item) => ({
     label: item.title,
     href: item.href,
-  })
-);
+  })),
+];
 
-const industryItems: FooterLinkItem[] = pelbrixMegaMenus.industries.items.map(
-  (item) => ({
+const industryItems: FooterLinkItem[] = [
+  { label: "Industries Overview", href: "/marketings/industries" },
+  ...pelbrixMegaMenus.industries.items.map((item) => ({
     label: item.title,
     href: item.href,
-  })
-);
+  })),
+];
 
 export const pelbrixFooterContent: PelbrixFooterContent = {
   brand: {
@@ -50,8 +52,8 @@ export const pelbrixFooterContent: PelbrixFooterContent = {
     suffix: "TECHNOLOGIES",
     description:
       "We scope, build and run software and AI products end to end, or put engineers inside the team you already have.",
-    ctaLabel: "BOOK A CONSULT",
-    ctaHref: "/audit",
+    ctaLabel: "Discuss Your Project",
+    ctaHref: "/marketings/audits",
   },
   columns: [
     {
@@ -68,26 +70,33 @@ export const pelbrixFooterContent: PelbrixFooterContent = {
       key: "company",
       title: "COMPANY",
       items: [
-        { label: "Approach", href: "/#approach" },
-        { label: "Work", href: "/#work" },
-        { label: "Notes", href: "/#notes" },
-        { label: "AI transformation", href: "/?track=ai-transformation" },
-        { label: "Agentic flow", href: "/?track=agentic-flow" },
-        { label: "For agencies", href: "/#agencies" },
-        { label: "Join", href: "/#careers" },
-        { label: "Working with us", href: "/#timeline" },
+        { label: "Our Work", href: "/marketings/works" },
+        { label: "About Us", href: "/marketings/company/about" },
+        { label: "Our Approach", href: "/marketings/company/approach" },
+        {
+          label: "Engagement Models",
+          href: "/marketings/company/engagement-models",
+        },
+        { label: "Careers", href: "/marketings/company/careers" },
+        { label: "Insights", href: "/marketings/notes" },
+        {
+          label: "AI Transformations",
+          href: "/marketings/ai-transformations",
+        },
+        { label: "Agentic Flow", href: "/marketings/agentic-flow" },
       ],
     },
     {
       key: "start",
-      title: "START",
+      title: "START & LEGAL",
       items: [
-        { label: "Book a consult", href: "/audit" },
-        { label: "Send a brief", href: "/#audit" },
-        { label: "Why not just hire?", href: "/#faq" },
-        { label: "Privacy", href: "/privacy" },
-        { label: "Terms", href: "/terms" },
-        { label: "Company details", href: "/company-details" },
+        { label: "Discuss Your Project", href: "/marketings/audits" },
+        { label: "Contact", href: "/marketings/company/contact" },
+        { label: "FAQs", href: "/marketings/company/faqs" },
+        { label: "Privacy Policy", href: "/marketings/company/privacy-policy" },
+        { label: "Cookie Policy", href: "/marketings/company/cookie-policy" },
+        { label: "Website Terms", href: "/marketings/company/terms" },
+        { label: "Thank You", href: "/marketings/company/thank-you" },
       ],
     },
   ],
